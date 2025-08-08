@@ -1,0 +1,147 @@
+.toast-container {
+    z-index: 1055;
+    max-width: 350px;
+}
+
+.toast {
+    margin-bottom: 0.5rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    border: none;
+}
+
+.toast-header {
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.toast-success {
+    background: linear-gradient(135deg, rgba(40, 167, 69, 0.15), rgba(40, 167, 69, 0.1));
+    border-left: 4px solid #28a745;
+    border: 1px solid rgba(40, 167, 69, 0.3);
+}
+
+.toast-success .toast-header {
+    background: linear-gradient(135deg, rgba(40, 167, 69, 0.2), rgba(40, 167, 69, 0.15));
+    color: #28a745;
+}
+
+.toast-success .toast-body {
+    color: #fff;
+}
+
+.toast-error {
+    background: linear-gradient(135deg, rgba(220, 53, 69, 0.15), rgba(220, 53, 69, 0.1));
+    border-left: 4px solid #dc3545;
+    border: 1px solid rgba(220, 53, 69, 0.3);
+}
+
+.toast-error .toast-header {
+    background: linear-gradient(135deg, rgba(220, 53, 69, 0.2), rgba(220, 53, 69, 0.15));
+    color: #dc3545;
+}
+
+.toast-error .toast-body {
+    color: #fff;
+}
+
+.toast-warning {
+    background: linear-gradient(135deg, rgba(255, 193, 7, 0.15), rgba(255, 193, 7, 0.1));
+    border-left: 4px solid #ffc107;
+    border: 1px solid rgba(255, 193, 7, 0.3);
+}
+
+.toast-warning .toast-header {
+    background: linear-gradient(135deg, rgba(255, 193, 7, 0.2), rgba(255, 193, 7, 0.15));
+    color: #ffc107;
+}
+
+.toast-warning .toast-body {
+    color: #fff;
+}
+
+.toast-info {
+    background: linear-gradient(135deg, rgba(23, 162, 184, 0.15), rgba(23, 162, 184, 0.1));
+    border-left: 4px solid #17a2b8;
+    border: 1px solid rgba(23, 162, 184, 0.3);
+}
+
+.toast-info .toast-header {
+    background: linear-gradient(135deg, rgba(23, 162, 184, 0.2), rgba(23, 162, 184, 0.15));
+    color: #17a2b8;
+}
+
+.toast-info .toast-body {
+    color: #fff;
+}
+
+.toast-notification {
+    background: linear-gradient(135deg, rgba(108, 117, 125, 0.15), rgba(108, 117, 125, 0.1));
+    border-left: 4px solid #6c757d;
+    border: 1px solid rgba(108, 117, 125, 0.3);
+}
+
+.toast-notification .toast-header {
+    background: linear-gradient(135deg, rgba(108, 117, 125, 0.2), rgba(108, 117, 125, 0.15));
+    color: #6c757d;
+}
+
+.toast-notification .toast-body {
+    color: #fff;
+}
+
+.toast-icon {
+    font-size: 1.2rem;
+    margin-right: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+}
+
+.toast-icon.loading {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.toast-body {
+    font-weight: 500;
+    padding: 0.75rem;
+}
+
+.toast-title {
+    font-weight: 600;
+    font-size: 0.875rem;
+    margin: 0;
+}
+
+.btn-close {
+    opacity: 0.8;
+    filter: brightness(0) invert(1);
+}
+
+.btn-close:hover {
+    opacity: 1;
+    filter: brightness(0) invert(1);
+}
+
+/* Slide in animation */
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.toast.show {
+    animation: slideInRight 0.3s ease-out;
+}

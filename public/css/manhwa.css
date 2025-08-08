@@ -1,0 +1,544 @@
+:root {
+    --primary-purple: #6f42c1;
+    --deep-purple: #5a32a3;
+    --dark-bg: #1a1a1a;
+    --card-bg: #2d2d2d;
+    --sidebar-bg: #242424;
+    --text-light: #e0e0e0;
+    --text-muted: #999;
+    --border-color: #404040;
+    --hover-bg: #3a3a3a;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+}
+
+/* Header Navigation */
+.top-nav {
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.back-btn {
+    background: var(--primary-purple);
+    border: none;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    background: var(--deep-purple);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.brand {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--primary-purple);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+}
+
+/* Main Content */
+.main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+/* Manhwa Header */
+.manhwa-header {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.manhwa-cover {
+    position: relative;
+}
+
+.cover-image {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    aspect-ratio: 5/7;
+    object-fit: cover;
+}
+
+.fav-overlay {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+}
+
+.fav-btn {
+    background: rgba(0, 0, 0, 0.8);
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1.2rem;
+}
+
+.fav-btn:hover {
+    background: var(--primary-purple);
+    transform: scale(1.1);
+}
+
+.fav-btn.favorited {
+    background: var(--primary-purple);
+    color: white;
+}
+
+.manhwa-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.manhwa-title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: var(--text-light);
+    line-height: 1.2;
+}
+
+.manhwa-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.meta-item {
+    background: var(--card-bg);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    font-size: 0.9rem;
+}
+
+.meta-label {
+    color: var(--text-muted);
+    margin-right: 0.5rem;
+}
+
+.meta-value {
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.manhwa-description {
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 1.5rem;
+}
+
+.description-text {
+    color: var(--text-light);
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Collapsible Description Styles */
+.description-toggle {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-light);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    width: 100%;
+    justify-content: flex-start;
+}
+
+.description-toggle:hover {
+    background: var(--hover-bg);
+    border-color: var(--primary-purple);
+}
+
+.description-toggle i {
+    transition: transform 0.3s ease;
+    font-size: 0.8rem;
+}
+
+.description-content {
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 1.5rem;
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.btn-primary {
+    background: var(--primary-purple);
+    border-color: var(--primary-purple);
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: var(--deep-purple);
+    border-color: var(--deep-purple);
+    transform: translateY(-2px);
+}
+
+.btn-outline-light {
+    border-color: var(--border-color);
+    color: var(--text-light);
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-light:hover {
+    background: var(--hover-bg);
+    border-color: var(--text-light);
+    color: var(--text-light);
+}
+
+/* Chapters Section */
+.chapters-section {
+    background: var(--card-bg);
+    border-radius: 15px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.section-header {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-light);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.chapter-count {
+    background: var(--primary-purple);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* Mobile-Optimized Sort Button */
+.sort-btn {
+    background: var(--primary-purple);
+    border: 1px solid var(--primary-purple);
+    color: white;
+    padding: 0.5rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    white-space: nowrap;
+    min-width: auto;
+}
+
+.sort-btn:hover {
+    background: var(--deep-purple);
+    border-color: var(--deep-purple);
+    transform: translateY(-1px);
+}
+
+.sort-btn i {
+    font-size: 0.7rem;
+}
+
+.sort-text {
+    font-size: 0.7rem;
+}
+
+/* Remove margin from sort button text on mobile */
+.sort-btn .me-2 {
+    margin-right: 0 !important;
+}
+
+.chapters-list {
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.chapter-item {
+    padding: 1rem 2rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.chapter-item:last-child {
+    border-bottom: none;
+}
+
+.chapter-item:hover {
+    background: var(--hover-bg);
+}
+
+.chapter-item.read {
+    opacity: 0.6;
+}
+
+.chapter-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.chapter-number {
+    background: var(--primary-purple);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.chapter-details h5 {
+    color: var(--text-light);
+    margin: 0 0 0.25rem 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.chapter-date {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+.chapter-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.read-status {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success-color);
+}
+
+.chapter-item:not(.read) .read-status {
+    background: var(--text-muted);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .manhwa-header {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        text-align: center;
+    }
+
+    .manhwa-cover {
+        max-width: 250px;
+        margin: 0 auto;
+    }
+
+    .manhwa-title {
+        font-size: 2rem;
+    }
+
+    .main-container {
+        padding: 1rem;
+    }
+
+    .nav-content {
+        padding: 0 1rem;
+    }
+
+    .section-header {
+        padding: 1rem 1.5rem;
+        gap: 0.75rem;
+    }
+    
+    .section-title {
+        font-size: 1.25rem;
+        flex: 1;
+        min-width: 0;
+    }
+    
+    .sort-btn {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.7rem;
+        border-radius: 16px;
+        flex-shrink: 0;
+    }
+    
+    .sort-btn i {
+        font-size: 0.65rem;
+    }
+    
+    .sort-text {
+        font-size: 0.65rem;
+    }
+    
+    .chapter-count {
+        font-size: 0.8rem;
+        padding: 0.2rem 0.6rem;
+    }
+    
+    .description-toggle {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.85rem;
+    }
+    
+    .description-content {
+        padding: 1rem;
+    }
+
+    .chapter-item {
+        padding: 0.75rem 1.5rem;
+    }
+
+    .chapter-info {
+        gap: 0.75rem;
+    }
+
+    .chapter-number {
+        width: 35px;
+        height: 35px;
+        font-size: 0.8rem;
+    }
+}
+
+/* Extra small screens */
+@media (max-width: 480px) {
+    .section-header {
+        padding: 0.75rem 1rem;
+        gap: 0.5rem;
+    }
+    
+    .section-title {
+        font-size: 1.1rem;
+    }
+    
+    .sort-btn {
+        padding: 0.35rem 0.5rem;
+        font-size: 0.65rem;
+        min-width: 32px;
+        justify-content: center;
+    }
+    
+    .sort-text {
+        display: none; /* Hide text on very small screens, keep only icon */
+    }
+    
+    .chapter-count {
+        font-size: 0.75rem;
+        padding: 0.15rem 0.5rem;
+    }
+}
+
+/* Custom Scrollbar */
+.chapters-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.chapters-list::-webkit-scrollbar-track {
+    background: var(--dark-bg);
+}
+
+.chapters-list::-webkit-scrollbar-thumb {
+    background: var(--primary-purple);
+    border-radius: 4px;
+}
+
+.chapters-list::-webkit-scrollbar-thumb:hover {
+    background: var(--deep-purple);
+}

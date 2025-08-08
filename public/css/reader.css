@@ -1,0 +1,714 @@
+:root {
+    --primary-purple: #6f42c1;
+    --deep-purple: #5a32a3;
+    --dark-bg: #1a1a1a;
+    --card-bg: #2d2d2d;
+    --sidebar-bg: #242424;
+    --text-light: #e0e0e0;
+    --text-muted: #999;
+    --border-color: #404040;
+    --hover-bg: #3a3a3a;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+}
+
+/* Header Navigation */
+.reader-nav {
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.nav-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;
+}
+
+.nav-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;
+}
+
+.back-btn {
+    background: var(--primary-purple);
+    border: none;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.back-btn:hover {
+    background: var(--deep-purple);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.chapter-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.manhwa-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-light);
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+}
+
+.chapter-title {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+}
+
+/* Progress Container */
+.progress-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 400px;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+.progress-container.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.progress-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.progress-text {
+    font-size: 0.8rem;
+    color: var(--primary-purple);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.progress-track {
+    width: 100%;
+    height: 8px;
+    background: var(--border-color);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-purple), var(--deep-purple));
+    border-radius: 4px;
+    transition: width 0.3s ease;
+    width: 0%;
+}
+
+.progress-segments {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    pointer-events: none;
+}
+
+.progress-segment {
+    flex: 1;
+    border-right: 1px solid var(--card-bg);
+    cursor: pointer;
+    pointer-events: auto;
+    transition: background-color 0.2s ease;
+}
+
+.progress-segment:last-child {
+    border-right: none;
+}
+
+.progress-segment:hover {
+    background-color: rgba(111, 66, 193, 0.3);
+}
+
+.progress-segment.viewed {
+    background-color: rgba(111, 66, 193, 0.2);
+}
+
+.nav-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-light);
+    padding: 0.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+}
+
+.nav-btn:hover {
+    background: var(--hover-bg);
+    border-color: var(--primary-purple);
+    color: var(--primary-purple);
+}
+
+.nav-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.nav-btn:disabled:hover {
+    background: var(--card-bg);
+    border-color: var(--border-color);
+    color: var(--text-light);
+}
+
+/* Reader Container */
+.reader-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+/* Chapter Images */
+.chapter-images {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    min-height: 200vh;
+}
+
+.chapter-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: slideInUp 0.6s ease-out forwards;
+    margin-bottom: var(--image-gap, 0px);
+}
+
+.chapter-image.loading {
+    background: var(--card-bg);
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+}
+
+.chapter-image.error {
+    background: var(--card-bg);
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--danger-color);
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* Resume Notification */
+.resume-notification {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--card-bg);
+    border: 2px solid var(--primary-purple);
+    border-radius: 15px;
+    padding: 2rem;
+    z-index: 200;
+    min-width: 300px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    animation: slideInDown 0.4s ease-out;
+}
+
+.resume-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.resume-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: var(--text-light);
+    font-size: 1rem;
+}
+
+.resume-text i {
+    color: var(--warning-color);
+    font-size: 1.2rem;
+}
+
+.resume-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.resume-btn {
+    background: var(--primary-purple);
+    border: none;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.resume-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(111, 66, 193, 0.3);
+}
+
+.resume-btn.accept {
+    background: var(--success-color);
+}
+
+.resume-btn.accept:hover {
+    background: #218838;
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+.resume-btn.decline {
+    background: var(--border-color);
+    color: var(--text-light);
+}
+
+.resume-btn.decline:hover {
+    background: var(--hover-bg);
+    box-shadow: 0 4px 12px rgba(64, 64, 64, 0.3);
+}
+
+/* Chapter Navigation */
+.chapter-navigation {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    padding: 2rem;
+    margin: 2rem 0;
+    text-align: center;
+}
+
+.nav-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+}
+
+.chapter-stats {
+    margin-bottom: 1.5rem;
+    color: var(--text-muted);
+}
+
+.chapter-stats p {
+    margin: 0.25rem 0;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.nav-button {
+    background: var(--primary-purple);
+    border: none;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nav-button:hover {
+    background: var(--deep-purple);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.nav-button:disabled {
+    background: var(--border-color);
+    cursor: not-allowed;
+    transform: none;
+}
+
+.nav-button.secondary {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-light);
+}
+
+.nav-button.secondary:hover {
+    background: var(--hover-bg);
+    border-color: var(--primary-purple);
+    color: var(--primary-purple);
+}
+
+/* Settings Panel */
+.settings-panel {
+    position: fixed;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    padding: 1rem;
+    z-index: 98;
+    opacity: 0.7;
+    transition: all 0.3s ease;
+    min-width: 140px;
+}
+
+.settings-panel:hover {
+    opacity: 1;
+}
+
+.settings-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.settings-item:last-child {
+    margin-bottom: 0;
+}
+
+.settings-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.settings-control {
+    background: var(--dark-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.25rem;
+    width: 80px;
+}
+
+.buffer-value {
+    font-size: 0.7rem;
+    color: var(--primary-purple);
+    font-weight: 600;
+}
+
+.toggle-btn, .action-btn {
+    background: var(--primary-purple);
+    border: none;
+    color: white;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.toggle-btn:hover, .action-btn:hover {
+    background: var(--deep-purple);
+    transform: translateY(-1px);
+}
+
+.action-btn {
+    background: var(--danger-color);
+}
+
+.action-btn:hover {
+    background: #c82333;
+}
+
+/* Loading Animation */
+.loading-spinner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 2rem;
+    gap: 1rem;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--border-color);
+    border-top: 4px solid var(--primary-purple);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.loading-spinner p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Animations */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes slideInUp {
+    from { 
+        opacity: 0; 
+        transform: translateY(30px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+@keyframes slideInDown {
+    from { 
+        opacity: 0; 
+        transform: translate(-50%, -60%); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translate(-50%, -50%); 
+    }
+}
+
+@keyframes fadeOut {
+    from { 
+        opacity: 1; 
+        transform: scale(1); 
+    }
+    to { 
+        opacity: 0; 
+        transform: scale(0.95); 
+    }
+}
+
+.chapter-image.removing {
+    animation: fadeOut 0.3s ease-out forwards;
+}
+
+/* Intersection observer placeholder */
+.image-placeholder {
+    background: var(--card-bg);
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    margin-bottom: var(--image-gap, 0px);
+    border-radius: 4px;
+    border: 1px dashed var(--border-color);
+}
+
+.image-placeholder i {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.image-placeholder p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .nav-content {
+        padding: 0 1rem;
+    }
+    
+    .progress-container {
+        max-width: 250px;
+    }
+    
+    .manhwa-name, .chapter-title {
+        max-width: 150px;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-content {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    
+    .nav-center {
+        order: 3;
+        flex-basis: 100%;
+        margin-top: 0.5rem;
+    }
+    
+    .progress-container {
+        max-width: 100%;
+    }
+
+    .nav-right {
+        gap: 0.5rem;
+    }
+
+    .nav-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 0.9rem;
+    }
+
+    .reader-container {
+        padding: 1rem 0.5rem;
+    }
+
+    .chapter-navigation {
+        padding: 1.5rem;
+        margin: 1.5rem 0;
+    }
+
+    .nav-buttons {
+        gap: 0.5rem;
+    }
+
+    .nav-button {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .settings-panel {
+        right: 10px;
+        padding: 0.75rem;
+    }
+
+    .settings-control {
+        width: 70px;
+    }
+
+    .resume-notification {
+        margin: 0 1rem;
+        min-width: auto;
+        width: calc(100% - 2rem);
+        max-width: 350px;
+    }
+
+    .resume-actions {
+        flex-direction: column;
+    }
+
+    .manhwa-name, .chapter-title {
+        max-width: 120px;
+    }
+}
+
+@media (max-width: 480px) {
+    .back-btn {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.9rem;
+    }
+    
+    .chapter-info {
+        min-width: 0;
+    }
+    
+    .manhwa-name {
+        font-size: 0.9rem;
+        max-width: 100px;
+    }
+    
+    .chapter-title {
+        font-size: 0.8rem;
+        max-width: 100px;
+    }
+    
+    .progress-text {
+        font-size: 0.75rem;
+    }
+    
+    .progress-track {
+        height: 6px;
+    }
+}
+
+/* Performance optimizations */
+.chapter-image {
+    will-change: transform, opacity;
+}
+
+.chapter-image.visible {
+    will-change: auto;
+}
