@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', function() {
 function checkCurrentFavoriteStatus() {
     const favBtn = document.getElementById('favBtn');
     if (favBtn) {
-        manhwaData.isFavorited = favBtn.classList.contains('favorited');
+        manhwaData.isFavorited = favBtn.classList.contains('bg-rose-500');
     }
 }
 
@@ -77,35 +77,15 @@ function updateFavoriteButton() {
     if (!favBtn || !favIcon) return;
     
     if (manhwaData.isFavorited) {
-        favBtn.classList.add('favorited');
-        favIcon.classList.remove('far');
-        favIcon.classList.add('fas');
+        favBtn.className = 'absolute bottom-4 right-4 w-12 h-12 flex items-center justify-center rounded-full backdrop-blur-md shadow-lg transition-all duration-300 hover:scale-110 bg-rose-500 text-white shadow-rose-500/50';
+        favIcon.className = 'fas fa-heart text-xl';
     } else {
-        favBtn.classList.remove('favorited');
-        favIcon.classList.remove('fas');
-        favIcon.classList.add('far');
+        favBtn.className = 'absolute bottom-4 right-4 w-12 h-12 flex items-center justify-center rounded-full backdrop-blur-md shadow-lg transition-all duration-300 hover:scale-110 bg-black/50 text-white hover:bg-rose-500 hover:shadow-rose-500/50';
+        favIcon.className = 'far fa-heart text-xl';
     }
 }
 
-function readChapter(manhwaId, chapterNum) {
-    window.location.href = `/${manhwaId}/${chapterNum}`;
-}
-
-function startReading(manhwaId, firstChapterNum) {
-    if (firstChapterNum) {
-        readChapter(manhwaId, firstChapterNum);
-    } else {
-        showMessage('info', 'No chapters available');
-    }
-}
-
-function continueReading(manhwaId, chapterNum) {
-    if (chapterNum) {
-        readChapter(manhwaId, chapterNum);
-    } else {
-        showMessage('info', 'No chapters available');
-    }
-}
+// Navigation is handled natively via HTML <a> tags now.
 
 function updateSortButton() {
     const sortBtn = document.getElementById('sortBtn');
@@ -162,16 +142,10 @@ function toggleDescription() {
     }
 }
 
-function goBackToParent() {
-    window.location.href = '/';
-}
+// Parent navigation handled natively via history.back() or <a> tag
 
 Object.assign(window, {
     toggleFavorite,
-    startReading,
-    continueReading,
     toggleSortOrder,
-    goBackToParent,
-    toggleDescription,
-    readChapter
+    toggleDescription
 });

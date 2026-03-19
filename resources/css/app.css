@@ -6,6 +6,21 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Outfit', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@layer components {
+    .tab-content { @apply hidden opacity-0 transition-opacity duration-500 ease-in-out; }
+    .tab-content.active { @apply block opacity-100; }
+    .nav-link.active { @apply bg-indigo-500/15 text-indigo-400 border-r-4 border-indigo-500; }
+    
+    /* Optional: Empty State */
+    .empty-state { @apply flex flex-col items-center justify-center p-12 text-center text-gray-500 rounded-2xl border border-white/5 bg-white/5 backdrop-blur-sm mt-12; }
+    .empty-state i { @apply text-5xl mb-4 text-gray-600; }
+    .empty-state h4 { @apply text-xl font-bold text-gray-300 mb-2; }
+    
+    /* Handle sidebar mobile toggle */
+    .sidebar.active { @apply translate-x-0; }
+    .sidebar-overlay.active { @apply block opacity-100; }
 }

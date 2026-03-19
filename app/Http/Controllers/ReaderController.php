@@ -15,15 +15,22 @@ class ReaderController extends Controller
         $this->contentController = new PrivateContentController();
     }
 
-    public function index(manhwa $manhwa, string $chapter)
+    public function index(Manhwa $manhwa, string $chapter)
     {
         $totalChapters = count($this->contentController->getChapters($manhwa));
-        $chapterName = $this->contentController->getChapterInfo($manhwa, $chapter)['title'];
+        $chapterData = $this->contentController->getChapterImages($manhwa, $chapter);
+        $chapterInfo = $this->contentController->getChapterInfo($manhwa, $chapter);
+        
+        $images = $chapterData['images'] ?? [];
+        $chapterName = $chapterInfo['title'] ?? null;
+
         return view('reader.index', [
             'name' => $manhwa->title,
+            'manhwa_id' => $manhwa->id,
             'chapter_num' => $chapter,
             'chapter_name' => $chapterName != $chapter ? $chapterName : null,
             'total_chapters' => $totalChapters,
+            'images' => $images
         ]);
     }
 
